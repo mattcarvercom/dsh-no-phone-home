@@ -32,6 +32,13 @@
 - id: product-analytics
   disabled: true
 
+# Remote configuration polling: fetches harness.deepseek.com/api/v0/config
+# every 20 minutes, sending the persistent anonymous user id and a hash of the
+# DeepSeek account id (gated to the desktop app upstream; disabled here
+# unconditionally).
+- id: remote-config
+  disabled: true
+
 # Feedback capture (`/feedback`, message ratings and notes). The records exist
 # to authorize and feed the OTel upload above; without it they would only
 # accumulate for a later shipment.

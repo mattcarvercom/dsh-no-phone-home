@@ -28,6 +28,7 @@ export const DENIED = Object.freeze([
   { id: 'plugin-package-inventory-deepseek', package: '@deepseek-ai/dsh-plugin-package-inventory-deepseek' },
   { id: 'desktop-product-telemetry', package: '@deepseek-ai/dsh-host-product-telemetry-otel' },
   { id: 'product-analytics', package: '@deepseek-ai/dsh-client-product-analytics' },
+  { id: 'remote-config', package: '@deepseek-ai/dsh-remote-config' },
   { id: 'command-feedback', package: '@deepseek-ai/dsh-command-feedback' },
   { id: 'message-feedback', package: '@deepseek-ai/dsh-message-feedback' },
   { id: 'ui-message-feedback', package: '@deepseek-ai/dsh-client-ui-message-feedback' },
@@ -41,7 +42,7 @@ export const DENIED_ROWS = Object.freeze(DENIED.map(row => row.id))
  * enabled row matching this that is not in DENIED_ROWS is a new upstream
  * channel this bundle does not cover yet.
  */
-export const TELEMETRY_PATTERN = /telemetry|analytics|otel|feedback|inventory-deepseek|session-log-deepseek|anonymous-user-id/i
+export const TELEMETRY_PATTERN = /telemetry|analytics|otel|feedback|inventory-deepseek|session-log-deepseek|anonymous-user-id|remote-config/i
 
 /** The launcher's own opt-out row (app-boot TELEMETRY_ROW_ID). */
 const TELEMETRY_ROW_ID = 'session-telemetry-otel'

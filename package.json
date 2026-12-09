@@ -1,6 +1,6 @@
 {
   "name": "dsh-no-phone-home",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Stops DeepSeek Harness from phoning home: disables every row that exports telemetry, attaches diagnostics to model requests, or records feedback for later upload",
   "keywords": [
     "dsh-plugin",

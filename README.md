@@ -11,9 +11,10 @@ Stops [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) 
 | `session-log-deepseek` | Attaches an incremental copy of the session log (`dsh_session_log`, up to 8 MiB) to every request sent to the official DeepSeek API. |
 | `plugin-package-inventory-deepseek` | Attaches your active plugin list (`dsh_plugin_packages`) to every request sent to the official DeepSeek API. |
 | `desktop-product-telemetry`, `product-analytics` | Desktop product analytics and its OTLP exporter. Upstream enables these only in the desktop profile; this bundle disables them in every profile. |
+| `remote-config` | Polls `harness.deepseek.com/api/v0/config` every 20 minutes, sending the persistent anonymous user id (`$DSH_HOME/.anonymous-user-id`) and a SHA-256 hash of your DeepSeek account id when signed in. Upstream loads it only in the desktop app; this bundle disables it in every profile. |
 | `command-feedback`, `message-feedback`, `ui-message-feedback` | `/feedback`, message ratings and notes. These records exist to authorize and feed the telemetry upload; with it off they would only pile up for a later upload. Disabling them removes the rating buttons from messages. |
 
-Older dsh releases lack some of these rows (`otel` and the desktop rows arrived after 0.1.7-rc.2). dsh skips a patch for a row it doesn't have, so the bundle works on either.
+Older dsh releases lack some of these rows (`otel` and the desktop rows arrived after 0.1.7-rc.2; `remote-config` arrived in 0.2.3-alpha.4). dsh skips a patch for a row it doesn't have, so the bundle works on either.
 
 Patches target row ids only. A patch that also names the package is skipped when upstream moves an id to a different package, which would silently re-enable the row.
 
@@ -25,7 +26,7 @@ Patches target row ids only. A patch that also names the package is skipped when
 ## Install
 
 ```sh
-dsh plugin --profile web add github:mattcarvercom/dsh-no-phone-home#v1.0.5
+dsh plugin --profile web add github:mattcarvercom/dsh-no-phone-home#v1.0.6
 ```
 
 This installs the bundle and adds it to the profile's bundle list. With HMR active (the default for `web`), it applies to a running `dsh web` without a restart; otherwise restart dsh. You can also toggle it from the Plugins page.
@@ -54,7 +55,7 @@ Both find dsh through the `dsh` on your PATH. Set `DSH_PACKAGE_DIR` to an instal
 | Declared range | `engines.dsh: >=0.2.3-alpha.4 <0.2.4` |
 | Tested dsh | 0.2.3-alpha.4 (upstream `da0d984253`, fork checkout `aa333b720e`) |
 | Node | 24.22.3+ or 26.13.1+ as dsh requires; tested on 24.22.3 |
-| Plugin release | `v1.0.5` |
+| Plugin release | `v1.0.6` |
 
 dsh refuses to install or start this plugin when the running version is outside the declared range (`incompatible-version`), and its boot preflight disables the row with a warning. Crossing that boundary needs a newer plugin release; `dsh plugin allow-version PLUGIN@VERSION --dsh-version VERSION --accept-risk` is the explicit per-version override.
 
